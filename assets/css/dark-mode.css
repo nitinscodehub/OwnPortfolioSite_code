@@ -1,81 +1,110 @@
-/* 🌙 Global Dark Mode */
-body.dark-mode {
-    background-color: #121212 !important;
-    color: #ffffff !important;
-    transition: background-color 0.3s, color 0.3s;
+/* ====================================
+   Light Mode (toggled from dark default)
+   ==================================== */
+body.light-mode {
+    background-color: #f8f9fa !important;
+    color: #333 !important;
 }
 
-/* ✅ Navbar Dark Mode */
-.dark-mode .navbar {
-    background-color: #1a1a1a !important;
-    border-bottom: 1px solid #444;
+.light-mode .glass-nav {
+    background: rgba(255,255,255,0.9) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.08) !important;
 }
 
-/* ✅ Sections (Including gray_bg) */
-.dark-mode .section-padding,
-.dark-mode .gray_bg, 
-.dark-mode #home {
-    background-color: #222 !important;
-    color: white !important;
+.light-mode .glass-nav .navbar-brand p {
+    color: #08d665 !important;
+    text-shadow: none !important;
 }
 
-/* ✅ All Text & Fonts (Fix for Invisible Text) */
-.dark-mode p, 
-.dark-mode h1, 
-.dark-mode h2, 
-.dark-mode h3, 
-.dark-mode h4, 
-.dark-mode h5, 
-.dark-mode h6, 
-.dark-mode span {
-    color: white !important;
+.light-mode .glass-nav .navbar-nav .nav-link {
+    color: #555 !important;
 }
 
-/* ✅ Links */
-.dark-mode a {
-    color: #1e90ff !important;
+.light-mode .glass-nav .navbar-nav .nav-link:hover,
+.light-mode .glass-nav .navbar-nav .nav-link.active {
+    color: #08d665 !important;
+    background: rgba(8,214,101,0.08) !important;
 }
 
-/* ✅ Buttons */
-.dark-mode button, 
-.dark-mode .btn {
-    background-color: #444 !important;
-    color: white !important;
-    border: 1px solid white !important;
+.light-mode #dark-mode-toggle {
+    background: rgba(8,214,101,0.1) !important;
+    border-color: rgba(8,214,101,0.3) !important;
+    color: #08d665 !important;
 }
 
-/* ✅ Cards, Services, Blog */
-.dark-mode .services-item, 
-.dark-mode .single_blog,
-.dark-mode .contact_form, 
-.dark-mode .footer-area,
-.dark-mode .banner_content {
-    background-color: #222 !important;
-    color: white !important;
-    border: 1px solid #555;
+.light-mode #home {
+    background: #fff !important;
 }
 
-/* ✅ Input Fields */
-.dark-mode input, 
-.dark-mode textarea {
-    background-color: #222 !important;
-    color: white !important;
-    border: 1px solid #666 !important;
+.light-mode #home::before {
+    background: radial-gradient(ellipse at center, rgba(8,214,101,0.05) 0%, transparent 70%) !important;
 }
 
-/* ✅ Tables */
-.dark-mode table {
-    background-color: #1a1a1a !important;
-    color: white !important;
+.light-mode .banner_content h3 { color: #08d665 !important; }
+.light-mode .banner_content h1 { color: #222 !important; }
+.light-mode .banner_content h1 .cd-words-wrapper b { -webkit-text-fill-color: #08d665; }
+.light-mode .banner_content p { color: #666 !important; }
+
+.light-mode .section-title { color: #222 !important; }
+
+.light-mode #services,
+.light-mode #blog,
+.light-mode #contact { background: #fff !important; }
+
+.light-mode .services-item {
+    background: #fff !important;
+    border-color: #e0e0e0 !important;
 }
 
-/* ✅ Footer */
-.dark-mode .footer-area {
-    background-color: #181818 !important;
+.light-mode .services-item:hover {
+    border-color: #08d665 !important;
 }
 
-/* ✅ Blog Section */
-.dark-mode .blog-info {
-    background-color: #222 !important;
-    color: white !important;
+.light-mode .services-item .services-content h3 a { color: #333 !important; }
+.light-mode .services-item .services-content p { color: #666 !important; }
+
+.light-mode .single_blog {
+    background: #fff !important;
+    border-color: #e0e0e0 !important;
+}
+
+.light-mode .blog-info { background: #fff !important; }
+.light-mode .blog-info h4 { color: #333 !important; }
+.light-mode .blog-info p { color: #666 !important; }
+.light-mode .blog-info small + span { color: #999 !important; }
+
+.light-mode .funfacts-area {
+    background: #f8f9fa !important;
+}
+
+.light-mode .funfact {
+    background: #fff !important;
+    border-color: #e0e0e0 !important;
+}
+
+.light-mode .funfact p { color: #666 !important; }
+
+.light-mode .form-control {
+    background: #fff !important;
+    border-color: #ddd !important;
+    color: #333 !important;
+}
+
+.light-mode .form-control::placeholder { color: #aaa; }
+
+.light-mode .footer-right-area {
+    background: #fff !important;
+    border-color: #e0e0e0 !important;
+}
+
+.light-mode .footer-right-contact .single-contact p { color: #666 !important; }
+.light-mode .contact-form-area h4 { color: #333 !important; }
+
+.light-mode .footer-area {
+    background: #222 !important;
+}
+
+.light-mode .blog-info .blog_btn {
+    border-color: #08d665 !important;
+    color: #08d665 !important;
 }

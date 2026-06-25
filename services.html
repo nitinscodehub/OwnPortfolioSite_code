@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Poppins',sans-serif;
+  background:#0a0a0a; color:#fff;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:110px 20px 50px;
+}
+.back-btn {
+  position:fixed; top:22px; left:22px; z-index:100;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:11px 22px;
+  background:rgba(8,214,101,0.1);
+  border:1px solid rgba(8,214,101,0.25);
+  color:#08d665; text-decoration:none; border-radius:50px;
+  font-size:14px; font-weight:500;
+  transition:all .3s;
+}
+.back-btn:hover { background:rgba(8,214,101,0.18); box-shadow:0 0 20px rgba(8,214,101,0.12); }
+.header { text-align:center; margin-bottom:40px; }
+.header h1 {
+  font-size:40px; font-weight:800; color:#08d665;
+  text-shadow:0 0 20px rgba(8,214,101,0.15);
+}
+.header p { color:rgba(255,255,255,0.4); font-size:15px; margin-top:5px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:20px; max-width:1050px; width:100%;
+}
+.card {
+  background:#111;
+  border:1px solid rgba(8,214,101,0.08);
+  border-radius:16px;
+  padding:30px 22px;
+  text-align:center;
+  transition:all .35s ease;
+}
+.card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(8,214,101,0.3);
+  box-shadow:0 12px 35px rgba(8,214,101,0.08);
+}
+.icon-wrap {
+  width:72px; height:72px;
+  margin:0 auto 16px;
+  background:rgba(8,214,101,0.07);
+  border:1px solid rgba(8,214,101,0.1);
+  border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:all .35s;
+}
+.card:hover .icon-wrap {
+  background:rgba(8,214,101,0.12);
+  border-color:#08d665;
+  box-shadow:0 0 20px rgba(8,214,101,0.12);
+}
+.icon-wrap img { width:34px; height:34px; filter:brightness(0) invert(1); opacity:.8; transition:all .35s; }
+.card:hover .icon-wrap img { opacity:1; filter:none; }
+.card h3 { font-size:18px; font-weight:700; margin-bottom:8px; }
+.card h3 a { color:#fff; text-decoration:none; transition:color .3s; }
+.card:hover h3 a { color:#08d665; }
+.card p { color:rgba(255,255,255,0.5); font-size:13px; line-height:23px; }
+.card .cta {
+  display:inline-block; margin-top:14px; padding:8px 24px;
+  font-size:13px; font-weight:600;
+  color:#08d665; border:1px solid rgba(8,214,101,0.2);
+  border-radius:50px; text-decoration:none;
+  transition:all .3s;
+}
+.card:hover .cta {
+  background:#08d665; color:#000; border-color:#08d665;
+  box-shadow:0 0 20px rgba(8,214,101,0.12);
+}
+@media(max-width:600px) {
+  .header h1 { font-size:28px; }
+  .grid { grid-template-columns:1fr; }
+  body { padding:95px 14px 35px; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">&#8592; Back</a>
+
+<div class="header">
+  <h1>My Services</h1>
+  <p>What I can do for you</p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/icon-responsive.svg" alt=""></div>
+    <h3><a href="hacking.html">Ethical Hacking</a></h3>
+    <p>Identifying vulnerabilities and securing digital systems tailored to your security needs</p>
+    <a href="hacking.html" class="cta">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/icon-email.svg" alt=""></div>
+    <h3><a href="development.html">Development</a></h3>
+    <p>Building robust and scalable websites with cutting-edge technologies to enhance online presence.</p>
+    <a href="development.html" class="cta">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/icon-lock.svg" alt=""></div>
+    <h3><a href="graphics.html">Graphic Design</a></h3>
+    <p>Transforming concepts into captivating visuals that communicate your message effectively.</p>
+    <a href="graphics.html" class="cta">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/icon-easy.svg" alt=""></div>
+    <h3><a href="#">Responsive Design</a></h3>
+    <p>Ensuring seamless user experience across all devices with adaptable and fluid website layouts.</p>
+    <a href="#" class="cta">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/service-icon-bg.svg" alt=""></div>
+    <h3><a href="flutter.html">Flutter Development</a></h3>
+    <p>Building high-performance visually stunning and user-friendly Flutter applications.</p>
+    <a href="flutter.html" class="cta">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap"><img src="assets/img/service/icon-responsive.svg" alt=""></div>
+    <h3><a href="#">Support</a></h3>
+    <p>Providing reliable ongoing maintenance and support to keep your website running smoothly and securely.</p>
+    <a href="#" class="cta">Explore</a>
+  </div>
+
+</div>
+
+</body>
+</html>

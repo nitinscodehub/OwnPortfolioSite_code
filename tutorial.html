@@ -6,91 +6,200 @@
     <title>Video Cards</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #0a0a0a;
             margin: 0;
-            padding: 20px;
+            padding: 100px 20px 40px;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
         }
+        .tut-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .tut-header h1 {
+            color: #08d665;
+            font-size: 36px;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(8,214,101,0.2);
+        }
+        .tut-header p { color: rgba(255,255,255,0.4); }
         .card-container4 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             max-width: 1200px;
             margin: auto;
+            width: 100%;
         }
         .card4 {
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 15px;
+            background: #111;
+            border-radius: 16px;
+            border: 1px solid rgba(8,214,101,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            padding: 20px;
             text-align: center;
+            transition: all 0.4s ease;
         }
-        .card-video {
+        .card4:hover {
+            transform: translateY(-8px);
+            border-color: #08d665;
+            box-shadow: 0 10px 40px rgba(8,214,101,0.1);
+        }
+        .card-thumb-wrap {
+            position: relative;
             width: 100%;
             height: 200px;
-            border-radius: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: block;
+            background: #000;
+        }
+        .card-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .card4:hover .card-thumb-wrap img {
+            transform: scale(1.05);
+        }
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.35);
+            transition: background 0.3s ease;
+        }
+        .play-overlay svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.6));
+            transition: transform 0.3s ease;
+        }
+        .card-thumb-wrap:hover .play-overlay {
+            background: rgba(0,0,0,0.15);
+        }
+        .card-thumb-wrap:hover .play-overlay svg {
+            transform: scale(1.1);
         }
         .card-title4 {
             font-size: 18px;
-            margin-bottom: 10px;
+            color: #fff;
+            font-weight: 600;
+            margin: 15px 0;
         }
         .card-link {
-            display: block;
-            margin-top: 10px;
-            color: #007BFF;
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 25px;
+            background: transparent;
+            border: 1px solid #08d665;
+            color: #08d665;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .card-link:hover {
+            background: #08d665;
+            color: #000;
+            box-shadow: 0 0 20px rgba(8,214,101,0.2);
+            text-decoration: none;
         }
     </style>
 </head>
 <body>
-    <h1>youtube tutorials❤️</h1>
-    <div class="card-container4"> 
+    <div style="position:fixed; top:20px; left:20px; z-index:1000;">
+        <a href="index.html" style="display:inline-flex; align-items:center; gap:10px; padding:14px 28px; background:rgba(8,214,101,0.1); color:#08d665; text-decoration:none; border-radius:50px; font-family:'Poppins',Arial,sans-serif; font-size:16px; font-weight:600; border:1px solid rgba(8,214,101,0.3); box-shadow:0 0 15px rgba(8,214,101,0.1); transition:all 0.3s ease;" onmouseover="this.style.background='rgba(8,214,101,0.2)';this.style.boxShadow='0 0 30px rgba(8,214,101,0.2)'" onmouseout="this.style.background='rgba(8,214,101,0.1)';this.style.boxShadow='0 0 15px rgba(8,214,101,0.1)'">&#8592; Back</a>
+    </div>
+    <div class="tut-header">
+        <h1>YouTube Tutorials</h1>
+        <p>Learn ethical hacking, development &amp; more</p>
+    </div>
+    <div class="card-container4">
+
         <div class="card4">
             <h2 class="card-title4">Video 1</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/bL3LISTOqwo" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/bL3LISTOqwo" target="_blank">
+                <img src="https://img.youtube.com/vi/bL3LISTOqwo/maxresdefault.jpg" alt="Video 1" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/bL3LISTOqwo">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 2</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/PljojH_bE44" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/PljojH_bE44" target="_blank">
+                <img src="https://img.youtube.com/vi/PljojH_bE44/maxresdefault.jpg" alt="Video 2" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/PljojH_bE44">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 3</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/cGORpiyvi_Q" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/cGORpiyvi_Q" target="_blank">
+                <img src="https://img.youtube.com/vi/cGORpiyvi_Q/maxresdefault.jpg" alt="Video 3" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/cGORpiyvi_Q">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 4</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/Ww_ZlMNJAqE" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/Ww_ZlMNJAqE" target="_blank">
+                <img src="https://img.youtube.com/vi/Ww_ZlMNJAqE/maxresdefault.jpg" alt="Video 4" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/Ww_ZlMNJAqE">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 5</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/7p8kpw6VHlg" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/7p8kpw6VHlg" target="_blank">
+                <img src="https://img.youtube.com/vi/7p8kpw6VHlg/maxresdefault.jpg" alt="Video 5" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/7p8kpw6VHlg">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 6</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/ceVK-x7Euhg" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/ceVK-x7Euhg" target="_blank">
+                <img src="https://img.youtube.com/vi/ceVK-x7Euhg/maxresdefault.jpg" alt="Video 6" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/ceVK-x7Euhg">Watch on YouTube</a>
         </div>
 
         <div class="card4">
             <h2 class="card-title4">Video 7</h2>
-            <iframe class="card-video" src="https://www.youtube.com/embed/U-b3J-u9gu8" frameborder="0" allowfullscreen></iframe>
+            <a class="card-thumb-wrap" href="https://youtu.be/U-b3J-u9gu8" target="_blank">
+                <img src="https://img.youtube.com/vi/U-b3J-u9gu8/maxresdefault.jpg" alt="Video 7" loading="lazy">
+                <div class="play-overlay">
+                    <svg viewBox="0 0 68 48" fill="#fff"><path d="M66.52 7.74c-.78-2.93-3.1-5.25-6.05-6.04C55.07 0 34 0 34 0S12.93 0 7.53 1.7c-2.95.79-5.27 3.11-6.05 6.04C0 13.14 0 24 0 24s0 10.86 1.47 16.26c.78 2.93 3.1 5.25 6.05 6.04C12.93 48 34 48 34 48s21.07 0 26.47-1.7c2.95-.79 5.27-3.11 6.05-6.04C68 34.86 68 24 68 24s0-10.86-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20z" fill="#fff"/></svg>
+                </div>
+            </a>
             <a class="card-link" href="https://youtu.be/U-b3J-u9gu8">Watch on YouTube</a>
         </div>
+
     </div>
 </body>
 </html>

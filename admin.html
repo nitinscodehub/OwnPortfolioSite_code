@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Poppins', sans-serif; background: #0a0a0a; color: #fff; padding: 40px 20px; display: flex; justify-content: center; }
+.container { max-width: 900px; width: 100%; }
+h1 { color: #08d665; }
+h2 { color: #08d665; font-size: 20px; margin: 30px 0 15px; border-bottom: 1px solid rgba(8,214,101,0.2); padding-bottom: 8px; }
+.card { background: #111; border: 1px solid rgba(8,214,101,0.1); border-radius: 16px; padding: 30px; margin-bottom: 20px; }
+.msg { background: rgba(8,214,101,0.1); border: 1px solid #08d665; color: #08d665; padding: 12px 20px; border-radius: 10px; margin-bottom: 20px; }
+.error-msg { background: rgba(231,76,60,0.1); border: 1px solid #e74c3c; color: #e74c3c; padding: 12px 20px; border-radius: 10px; margin-bottom: 20px; }
+form { display: flex; flex-direction: column; gap: 15px; }
+input, button, textarea { font-family: 'Poppins', sans-serif; }
+input, textarea { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 16px; color: #fff; width: 100%; }
+textarea { resize: vertical; min-height: 60px; }
+input[type="file"]::file-selector-button { background: #08d665; border: none; padding: 8px 16px; border-radius: 8px; color: #000; font-weight: 600; cursor: pointer; }
+button { background: #08d665; color: #000; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-size: 15px; }
+button:hover { box-shadow: 0 0 20px rgba(8,214,101,0.3); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-danger { background: #e74c3c; }
+.btn-danger:hover { box-shadow: 0 0 20px rgba(231,76,60,0.3); }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.cert-item { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+.cert-item img { width: 100%; height: 100px; object-fit: cover; display: block; }
+.cert-item .del { position: absolute; top: 5px; right: 5px; background: rgba(231,76,60,0.9); color: #fff; border: none; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.cert-item .name { font-size: 11px; color: rgba(255,255,255,0.4); text-align: center; padding: 4px; }
+.flex { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+.status.ok { background: rgba(8,214,101,0.1); color: #08d665; }
+.status.no { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3); }
+.counter { color: rgba(255,255,255,0.35); font-size: 14px; }
+.login-box { max-width: 420px; margin: 80px auto; }
+.login-box p { color: rgba(255,255,255,0.3); font-size: 13px; margin-top: 10px; line-height: 1.6; }
+.hidden { display: none; }
+.grid { display: grid; gap: 15px; }
+.g-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width:600px) { .g-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+
+<div id="login-view">
+  <div class="login-box">
+    <h1>Admin Panel</h1>
+    <p style="color:rgba(255,255,255,0.4); margin:5px 0 20px;">Connect your GitHub repo to manage files</p>
+    <div class="card">
+      <form id="login-form">
+        <input type="text" id="repo" placeholder="owner/repo (e.g. username/portfolio)" required>
+        <input type="text" id="branch" placeholder="Branch (e.g. main)" value="main" required>
+        <input type="password" id="token" placeholder="GitHub Personal Access Token" required>
+        <p>Token needs <code>repo</code> scope. <a href="https://github.com/settings/tokens" target="_blank" style="color:#08d665;">Generate one</a></p>
+        <button type="submit">Connect</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="dash-view" class="hidden">
+  <div class="flex" style="justify-content:space-between;">
+    <h1>Admin Panel</h1>
+    <button onclick="logout()" class="btn-danger" style="padding:8px 18px;font-size:13px;">Disconnect</button>
+  </div>
+  <p style="color:rgba(255,255,255,0.3); margin-bottom:20px;font-size:13px;" id="repo-label"></p>
+
+  <div id="msg-box"></div>
+
+  <!-- Resume -->
+  <h2>Resume</h2>
+  <div class="card">
+    <div class="flex">
+      <span id="resume-status" class="status no">No resume</span>
+      <form id="resume-form" style="flex-direction:row; flex:1;">
+        <input type="file" id="resume-file" accept=".pdf" required style="flex:1;">
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Certificates -->
+  <h2>Certificates <span class="counter" id="cert-count"></span></h2>
+  <div class="card">
+    <form id="cert-form">
+      <input type="file" id="cert-files" accept="image/*" multiple required>
+      <button type="submit">Upload Selected</button>
+    </form>
+  </div>
+  <div class="cert-grid" id="cert-grid"></div>
+</div>
+
+</div>
+
+<script>
+const GH_API = 'https://api.github.com';
+
+function $(id) { return document.getElementById(id); }
+
+// State
+let config = { repo: '', branch: '', token: '' };
+let certs = [];
+
+// Login
+$('login-form').onsubmit = async (e) => {
+  e.preventDefault();
+  config.repo = $('repo').value.trim();
+  config.branch = $('branch').value.trim();
+  config.token = $('token').value.trim();
+  sessionStorage.setItem('admin_config', JSON.stringify(config));
+  await initDash();
+};
+
+// Logout
+function logout() {
+  sessionStorage.removeItem('admin_config');
+  location.reload();
+}
+
+// Init
+async function initDash() {
+  $('login-view').classList.add('hidden');
+  $('dash-view').classList.remove('hidden');
+  $('repo-label').textContent = config.repo + ' (' + config.branch + ')';
+  await loadCerts();
+  await checkResume();
+}
+
+// GitHub API helper
+async function gh(url, opts = {}) {
+  const res = await fetch(GH_API + url, {
+    ...opts,
+    headers: { 'Authorization': 'token ' + config.token, 'Accept': 'application/vnd.github.v3+json', ...(opts.headers || {}) }
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || 'HTTP ' + res.status);
+  }
+  return res;
+}
+
+// Get file SHA
+async function getSha(path) {
+  try {
+    const r = await gh('/repos/' + config.repo + '/contents/' + path + '?ref=' + config.branch);
+    const data = await r.json();
+    return data.sha;
+  } catch { return null; }
+}
+
+// Commit a file
+async function commitFile(path, content, message) {
+  const sha = await getSha(path);
+  const body = { message, branch: config.branch, content };
+  if (sha) body.sha = sha;
+  await gh('/repos/' + config.repo + '/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
+}
+
+// Delete a file
+async function deleteFile(path, message) {
+  const sha = await getSha(path);
+  if (!sha) return;
+  await gh('/repos/' + config.repo + '/contents/' + path, {
+    method: 'DELETE',
+    body: JSON.stringify({ message, branch: config.branch, sha })
+  });
+}
+
+// List certs from repo
+async function loadCerts() {
+  try {
+    const r = await gh('/repos/' + config.repo + '/contents/assets/img2?ref=' + config.branch);
+    let items = await r.json();
+    if (!Array.isArray(items)) items = [];
+    certs = items.filter(f => f.name.match(/^p\s*\([\d]+\)\./)).sort((a, b) => {
+      const na = parseInt(a.name.match(/\((\d+)/)?.[1] || 0);
+      const nb = parseInt(b.name.match(/\((\d+)/)?.[1] || 0);
+      return na - nb;
+    });
+    $('cert-count').textContent = '(' + certs.length + ')';
+    renderCerts();
+  } catch (e) {
+    showMsg('Could not load certs: ' + e.message, true);
+    certs = [];
+    $('cert-count').textContent = '(0)';
+    $('cert-grid').innerHTML = '';
+  }
+}
+
+function renderCerts() {
+  $('cert-grid').innerHTML = certs.map(c => {
+    const name = c.name;
+    const url = c.download_url;
+    return '<div class="cert-item">' +
+      '<a href="' + url + '" target="_blank"><img src="' + url + '" alt="' + name + '" loading="lazy"></a>' +
+      '<button class="del" onclick="deleteCert(\'' + name + '\')">&times;</button>' +
+      '<div class="name">' + name + '</div></div>';
+  }).join('');
+}
+
+async function checkResume() {
+  try {
+    const r = await gh('/repos/' + config.repo + '/contents/assets/resume.pdf?ref=' + config.branch);
+    await r.json();
+    $('resume-status').className = 'status ok';
+    $('resume-status').innerHTML = '&#10003; resume.pdf';
+    $('resume-status').onclick = () => window.open('https://raw.githubusercontent.com/' + config.repo + '/' + config.branch + '/assets/resume.pdf', '_blank');
+    $('resume-status').style.cursor = 'pointer';
+  } catch {
+    $('resume-status').className = 'status no';
+    $('resume-status').textContent = 'No resume';
+  }
+}
+
+// Upload certs
+$('cert-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const files = $('cert-files').files;
+  if (!files.length) return;
+  const btn = $('cert-form').querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Uploading...';
+
+  let nextNum = 1;
+  if (certs.length) {
+    const last = certs[certs.length - 1];
+    nextNum = parseInt(last.name.match(/\((\d+)/)?.[1] || 0) + 1;
+  }
+
+  try {
+    for (let f of files) {
+      const ext = f.name.split('.').pop().toLowerCase();
+      if (!['png','jpg','jpeg','gif','webp'].includes(ext)) continue;
+      const data = await toBase64(f);
+      const content = data.split(',')[1];
+      const path = 'assets/img2/p (' + (nextNum++) + ').' + ext;
+      await commitFile(path, content, 'Add certificate ' + path);
+    }
+    showMsg('Uploaded ' + files.length + ' certificate(s)!');
+    $('cert-files').value = '';
+    await loadCerts();
+  } catch (e) {
+    showMsg('Upload failed: ' + e.message, true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Upload Selected';
+};
+
+// Delete cert
+async function deleteCert(name) {
+  if (!confirm('Delete ' + name + '?')) return;
+  try {
+    await deleteFile('assets/img2/' + name, 'Delete ' + name);
+    showMsg('Deleted ' + name);
+    await loadCerts();
+  } catch (e) {
+    showMsg('Delete failed: ' + e.message, true);
+  }
+}
+
+// Upload resume
+$('resume-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const file = $('resume-file').files[0];
+  if (!file || file.type !== 'application/pdf') {
+    showMsg('Please select a PDF file', true);
+    return;
+  }
+  const btn = $('resume-form').querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Uploading...';
+
+  try {
+    const data = await toBase64(file);
+    await commitFile('assets/resume.pdf', data.split(',')[1], 'Update resume.pdf');
+    showMsg('Resume uploaded!');
+    $('resume-file').value = '';
+    await checkResume();
+  } catch (e) {
+    showMsg('Upload failed: ' + e.message, true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Upload';
+};
+
+// Utils
+function toBase64(f) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error('File read failed'));
+    r.readAsDataURL(f);
+  });
+}
+
+function showMsg(msg, isError = false) {
+  const box = $('msg-box');
+  box.innerHTML = '<div class="' + (isError ? 'error-msg' : 'msg') + '">' + msg + '</div>';
+  setTimeout(() => box.innerHTML = '', 4000);
+}
+
+// Auto-login if saved
+const saved = sessionStorage.getItem('admin_config');
+if (saved) {
+  try {
+    config = JSON.parse(saved);
+    if (config.repo && config.token) {
+      initDash();
+    } else {
+      $('login-view').classList.remove('hidden');
+    }
+  } catch {
+    $('login-view').classList.remove('hidden');
+  }
+} else {
+  $('login-view').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

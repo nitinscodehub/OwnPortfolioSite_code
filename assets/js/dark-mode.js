@@ -2,19 +2,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const toggleButton = document.getElementById("dark-mode-toggle");
     const body = document.body;
 
-    // Check if dark mode is enabled in Local Storage
-    if (localStorage.getItem("darkMode") === "enabled") {
-        body.classList.add("dark-mode");
+    // Default is dark mode. Light mode is stored.
+    if (localStorage.getItem("theme") === "light") {
+        body.classList.add("light-mode");
+        toggleButton.textContent = "🌙 Dark";
     }
 
     toggleButton.addEventListener("click", function () {
-        body.classList.toggle("dark-mode");
+        body.classList.toggle("light-mode");
 
-        // Save user preference in Local Storage
-        if (body.classList.contains("dark-mode")) {
-            localStorage.setItem("darkMode", "enabled");
+        if (body.classList.contains("light-mode")) {
+            localStorage.setItem("theme", "light");
+            toggleButton.textContent = "🌙 Dark";
         } else {
-            localStorage.setItem("darkMode", "disabled");
+            localStorage.setItem("theme", "dark");
+            toggleButton.textContent = "☀️ Light";
         }
     });
 });
